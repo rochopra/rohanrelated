@@ -166,3 +166,7 @@ html.js .project-cssa:not(.in) .reels i{transform:translateY(40%)}
 .project-film .project-art{padding:0;background:#24352f}
 .project-art>img.project-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0;box-shadow:none;transform:none;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
 .project:hover .project-art>img.project-image{transform:scale(1.035)}
+
+/* Keep the full artwork visible on the two illustrated film cards, including
+   the square-ish mobile card layout used elsewhere on the home page. */
+.project-film .project-art,.project-redlining .project-art{aspect-ratio:1200 / 760;padding:0}
