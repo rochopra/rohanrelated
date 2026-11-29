@@ -62,13 +62,34 @@ def md_inline(s):
     return s
 
 
+def render_figure(slug, caption):
+    """An illustration from diagrams.build_essay(), inside the same plate the
+    case-study diagrams use. Syntax in a note:  {{figure: slug | caption}}"""
+    svgs = diagrams.build_essay()
+    if slug not in svgs:
+        sys.exit(f"error: unknown essay figure '{slug}'")
+    return (
+        '        <figure class="hung hung--wide diagram-figure reveal">\n'
+        '          <div class="frame">\n'
+        '            <span class="screen-diagram">\n'
+        f'              {svgs[slug]}\n'
+        '            </span>\n'
+        '          </div>\n'
+        f'          <figcaption><p>{md_inline(caption)}</p></figcaption>\n'
+        '        </figure>'
+    )
+
+
 def md_to_html(body):
     out = []
     for block in re.split(r"\n\s*\n", body):
         block = block.strip()
         if not block:
             continue
-        if block.startswith("## "):
+        fig = re.match(r"^\{\{figure:\s*([\w-]+)\s*\|\s*(.+?)\}\}$", block, re.S)
+        if fig:
+            out.append(render_figure(fig.group(1), fig.group(2).strip()))
+        elif block.startswith("## "):
             out.append(f"        <h2>{md_inline(block[3:])}</h2>")
         else:
             text = md_inline(" ".join(line.strip() for line in block.splitlines()))
