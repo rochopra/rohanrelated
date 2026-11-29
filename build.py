@@ -149,7 +149,8 @@ def render_note(meta, body_html, number, source_name):
         "READ": meta.get("read", ""),
         "STANDFIRST": html.escape(meta.get("standfirst", ""), quote=False),
         "COVER": html.escape(meta.get("cover", "/assets/og.png"), quote=True),
-        "COVER_ALT": html.escape(meta.get("cover_alt", meta["title"] + " editorial illustration"), quote=True),
+        "COVER_ALT": html.escape(meta.get("cover_alt", meta["title"] + " editorial cover image"), quote=True),
+        "COVER_CREDIT": html.escape(meta.get("cover_credit", ""), quote=False),
         "BODY": body_html,
     }.items():
         page = page.replace("{{" + k + "}}", v)

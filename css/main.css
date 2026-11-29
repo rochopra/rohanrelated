@@ -1285,3 +1285,5 @@ figure.hung--wide {
 .note-copy p{margin-bottom:.65rem}
 .note-hero{width:100%;aspect-ratio:1.58;object-fit:cover;border-radius:3px;margin:0 auto clamp(2rem,5vw,4rem);background:#d6e0d6}
 @media(max-width:650px){.note-list li:not(.upcoming){grid-template-columns:1fr;gap:1rem}.note-cover{aspect-ratio:1.6}}
+
+.note-image-credit{margin:-.9rem 0 clamp(2rem,5vw,4rem);font: .72rem/1.4 var(--font-mono);color:var(--ash)}

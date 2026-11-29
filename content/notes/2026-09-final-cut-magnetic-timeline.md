@@ -5,8 +5,9 @@ date: 2026-11-29
 display_date: November 2026
 read: 4 min
 status: published
-cover: /assets/editorial/final-cut.svg
-cover_alt: Final Cut Pro timeline with connected video and audio clips rippling beyond the visible edit
+cover: /assets/editorial/final-cut-photo.webp
+cover_alt: Warm film archive with shelves of reels and a vintage editing table
+cover_credit: Photograph by Kait Disc on Unsplash
 description: Final Cut Pro's magnetic timeline removes a whole class of editing mistakes. It also moves the consequences of an edit somewhere the editor may not be looking. A small proposal for making them visible.
 standfirst: The magnetic timeline protects editors from a whole class of mistakes. The cost is that the consequences of an edit can land somewhere you aren't looking.
 index_blurb: Final Cut Pro's magnetic timeline removes a whole class of editing mistakes, and moves the consequences of an edit out of sight. A small proposal for bringing them back into view.
