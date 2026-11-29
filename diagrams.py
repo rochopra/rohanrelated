@@ -444,6 +444,190 @@ def build():
     }
 
 
+# ----------------------------------------------------------------------
+# ESSAY FIGURES . illustrations for Notes essays. Same two-layout approach as
+# the case-study diagrams (wide 1600x900, tall 1000x1250), same palette tokens.
+# ----------------------------------------------------------------------
+
+FCP = {
+    "slug": "fcp-one-trim",
+    "title": "What one trim moves in a magnetic timeline",
+    "desc": (
+        "A schematic of an edit timeline. A row of primary storyline clips has one clip "
+        "trimmed, shown in amber, so every clip to its right shifts earlier, and the clips "
+        "connected to them shift too. A bracket marks the part of the timeline in view. "
+        "Six connected clips sit beyond it, outlined in amber. Below, a proposed note "
+        "reads: six connected clips moved outside this view, with Show and Undo buttons."
+    ),
+}
+
+# widths of the primary-storyline clips, left to right; index 1 is the trim
+_FCP_PRIMARY = [120, 170, 100, 150, 190, 110, 160, 130]
+# (parent index, lane, offset inside parent, width). lane 1 and 2 sit above the
+# storyline, lane -1 sits below it.
+_FCP_CONNECTED = [
+    (0, 1, 10, 80), (2, 1, 0, 70), (3, 2, 20, 90),
+    (4, 1, 10, 100), (4, 2, 30, 80), (5, 1, 0, 90),
+    (5, -1, 5, 100), (6, 2, 10, 90), (7, 1, 20, 70),
+]
+
+
+def _fcp_layout(W, x0, x1, y_story, lane_h, lane_gap, y_brk, label_y, chip, tall):
+    o = []
+    total = sum(_FCP_PRIMARY)
+    gap = 6
+    scale = (x1 - x0 - gap * (len(_FCP_PRIMARY) - 1)) / total
+    xs, x = [], x0
+    for w in _FCP_PRIMARY:
+        xs.append((x, w * scale))
+        x += w * scale + gap
+    # the window ends in the gap just before primary clip 4, so no clip straddles it
+    win_end = xs[4][0] - gap / 2
+    hh = 60 if not tall else 64
+    beyond = 0
+    # connected clips
+    for parent, lane, off, w in _FCP_CONNECTED:
+        px, pw = xs[parent]
+        cx = px + off * scale
+        cw = w * scale
+        if lane > 0:
+            cy = y_story - (lane * (lane_h + lane_gap))
+            ly1, ly2 = cy + lane_h, y_story
+        else:
+            cy = y_story + hh + lane_gap + 0
+            ly1, ly2 = y_story + hh, cy
+        out_of_view = cx >= win_end
+        beyond += out_of_view
+        o.append(f'<line x1="{cx + 14:g}" y1="{ly1:g}" x2="{cx + 14:g}" y2="{ly2:g}" class="d-link"/>')
+        o.append(f'<rect x="{cx:g}" y="{cy:g}" width="{cw:g}" height="{lane_h:g}" rx="6" '
+                 f'class="{"d-band-hot" if out_of_view else "d-band"}"/>')
+    # primary clips
+    for i, (px, pw) in enumerate(xs):
+        cls = "d-bar-hot" if i == 1 else "d-bar"
+        o.append(f'<rect x="{px:g}" y="{y_story:g}" width="{pw:g}" height="{hh}" rx="6" class="{cls}" '
+                 f'opacity="{1 if i == 1 else 0.85}"/>')
+    # trim mark on the trimmed clip (a short bar at its trailing edge)
+    tx = xs[1][0] + xs[1][1]
+    o.append(f'<rect x="{tx - 10:g}" y="{y_story - 10:g}" width="6" height="{hh + 20}" rx="3" class="d-rule-accent" '
+             f'style="fill:var(--wall);stroke:none"/>')
+    o.append(text(xs[1][0], y_story + hh + 50, "TRIMMED", "d-label-accent", 34 if not tall else 38))
+    # view window: ticks and brackets
+    o.append(f'<line x1="{x0:g}" y1="{y_brk:g}" x2="{win_end - 8:g}" y2="{y_brk:g}" class="d-axis"/>')
+    o.append(f'<line x1="{x0:g}" y1="{y_brk - 12:g}" x2="{x0:g}" y2="{y_brk + 12:g}" class="d-axis"/>')
+    o.append(f'<line x1="{win_end - 8:g}" y1="{y_brk - 12:g}" x2="{win_end - 8:g}" y2="{y_brk + 12:g}" class="d-axis"/>')
+    o.append(f'<line x1="{win_end + 8:g}" y1="{y_brk:g}" x2="{x1:g}" y2="{y_brk:g}" class="d-axis" '
+             f'stroke-dasharray="14 12"/>')
+    o.append(f'<line x1="{x1:g}" y1="{y_brk - 12:g}" x2="{x1:g}" y2="{y_brk + 12:g}" class="d-axis"/>')
+    fs = 34 if not tall else 38
+    o.append(text(x0, label_y, "IN VIEW", "d-label", fs))
+    o.append(text(win_end + 8, label_y, "ALSO MOVED", "d-label-accent", fs))
+    # proposed note (chip)
+    cx0, cy0, cw, chh = chip
+    o.append(f'<rect x="{cx0:g}" y="{cy0:g}" width="{cw:g}" height="{chh:g}" rx="14" class="d-family" '
+             f'style="opacity:1;stroke:var(--amber);stroke-width:3"/>')
+    return o, beyond, win_end
+
+
+def fcp_wide(d):
+    W = 1600
+    o = [text(80, 104, "One trim in the primary storyline. Everything to its right shifts.", "d-meta", 38)]
+    chip = (80, 760, 1440, 100)
+    parts, beyond, win_end = _fcp_layout(W, 80, 1520, 500, 64, 18, 690, 744 - 14, chip, False)
+    o += parts
+    msg = f"{beyond} connected clips moved outside this view"
+    ms = shrink_to_fit(msg, 40, 940, floor=34)
+    o.append(text(116, 822, msg, "d-name", ms))
+    # buttons
+    bx = 1180
+    for label, w, hot in (("Show", 150, True), ("Undo", 150, False)):
+        o.append(f'<rect x="{bx}" y="782" width="{w}" height="56" rx="10" '
+                 f'class="{"d-band-hot" if hot else "d-band"}"/>')
+        o.append(text(bx + w / 2, 820, label, "d-name-hot" if hot else "d-name", 34, "middle"))
+        bx += w + 24
+    check_bounds(860, 900, "fcp wide")
+    return "".join(o)
+
+
+def fcp_tall(d):
+    o = [text(60, 110, "One trim in the primary storyline.", "d-meta", 40),
+         text(60, 162, "Everything to its right shifts.", "d-meta", 40)]
+    chip = (60, 930, 880, 250)
+    parts, beyond, win_end = _fcp_layout(1000, 60, 940, 560, 70, 18, 760, 820, chip, True)
+    o += parts
+    msg = f"{beyond} connected clips"
+    msg2 = "moved outside this view"
+    o.append(text(96, 1010, msg, "d-name", 46))
+    o.append(text(96, 1066, msg2, "d-name", 46))
+    bx = 96
+    for label, w, hot in (("Show", 190, True), ("Undo", 190, False)):
+        o.append(f'<rect x="{bx}" y="1100" width="{w}" height="62" rx="10" '
+                 f'class="{"d-band-hot" if hot else "d-band"}"/>')
+        o.append(text(bx + w / 2, 1142, label, "d-name-hot" if hot else "d-name", 38, "middle"))
+        bx += w + 28
+    check_bounds(1180, 1250, "fcp tall")
+    return "".join(o)
+
+
+WIRE = {
+    "slug": "wire-drawn",
+    "title": "A wired earphone, drawn",
+    "desc": (
+        "A line drawing of a pair of wired earphones. A single cable runs from an amber "
+        "plug on the left in a loose, unhurried curve, splits at a small junction, and "
+        "ends in two earbuds on the right."
+    ),
+}
+
+
+def _wire_art(tx, ty, sc, rot=0):
+    """Plug at the origin, cable running +x, then a Y split to two buds.
+    Drawn in a 1200 x 560 box; tx,ty,sc place it; rot turns the whole thing."""
+    g = []
+    # plug: tip, ring, sleeve, strain relief
+    g.append('<rect x="0" y="262" width="60" height="36" rx="6" class="d-bar-hot"/>')
+    g.append('<rect x="60" y="270" width="64" height="20" rx="4" class="d-bar-hot"/>')
+    g.append('<rect x="124" y="252" width="26" height="56" rx="6" class="d-bar"/>')
+    # main cable, a loose S
+    cable = "M 150 280 C 330 280 330 120 520 140 C 700 160 640 400 820 380"
+    g.append(f'<path d="{cable}" class="d-link" style="stroke-width:7;opacity:1"/>')
+    # Y junction
+    g.append('<circle cx="840" cy="372" r="16" class="d-bar"/>')
+    # branches
+    g.append('<path d="M 846 362 C 940 320 960 200 1040 170" class="d-link" style="stroke-width:6;opacity:1"/>')
+    g.append('<path d="M 846 384 C 940 430 960 500 1040 520" class="d-link" style="stroke-width:6;opacity:1"/>')
+    # earbuds: stem + housing
+    for (bx, by, flip) in ((1040, 170, -1), (1040, 520, 1)):
+        g.append(f'<rect x="{bx}" y="{by - 14}" width="70" height="28" rx="14" class="d-bar"/>')
+        g.append(f'<ellipse cx="{bx + 96}" cy="{by}" rx="46" ry="38" class="d-bar"/>')
+        g.append(f'<ellipse cx="{bx + 108}" cy="{by}" rx="16" ry="14" class="d-band" style="stroke-width:3"/>')
+    return f'<g transform="translate({tx:g} {ty:g}) rotate({rot:g}) scale({sc:g})">{"".join(g)}</g>'
+
+
+def wire_wide(d):
+    # art box is about 1200 x 560; centre it in 1600 x 900
+    return _wire_art(200, 170, 1.0)
+
+
+def wire_tall(d):
+    # turn it to run downward so it fills a 1000 x 1250 plate
+    return _wire_art(828, 60, 0.95, rot=90)
+
+
+def build_essay():
+    """Returns {slug: svg} for Notes essay figures."""
+    out = {}
+    for d, wide, tall in ((FCP, fcp_wide, fcp_tall), (WIRE, wire_wide, wire_tall)):
+        out[d["slug"]] = (
+            f'<svg class="diagram diagram--wide" viewBox="0 0 1600 900" role="img" '
+            f'aria-labelledby="{d["slug"]}-t {d["slug"]}-d" preserveAspectRatio="xMidYMid meet">'
+            f'<title id="{d["slug"]}-t">{esc(d["title"])}</title>'
+            f'<desc id="{d["slug"]}-d">{esc(d["desc"])}</desc>{wide(d)}</svg>'
+            f'<svg class="diagram diagram--tall" viewBox="0 0 1000 1250" '
+            f'aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet">{tall(d)}</svg>'
+        )
+    return out
+
+
 if __name__ == "__main__":
     for slug, svg in build().items():
         print(f"{slug}: {len(svg)} bytes")
