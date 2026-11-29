@@ -148,6 +148,8 @@ def render_note(meta, body_html, number, source_name):
         "DISPLAY_DATE": meta.get("display_date", meta["date"]),
         "READ": meta.get("read", ""),
         "STANDFIRST": html.escape(meta.get("standfirst", ""), quote=False),
+        "COVER": html.escape(meta.get("cover", "/assets/og.png"), quote=True),
+        "COVER_ALT": html.escape(meta.get("cover_alt", meta["title"] + " editorial illustration"), quote=True),
         "BODY": body_html,
     }.items():
         page = page.replace("{{" + k + "}}", v)
@@ -160,9 +162,10 @@ def index_entry(meta, published):
         meta_line = " · ".join(x for x in ["Essay", meta.get("display_date", ""), f"{meta.get('read','')} read" if meta.get("read") else ""] if x)
         return (
             f'          <li class="reveal">\n'
-            f'            <h3><a href="/notes/{meta["slug"]}/">{html.escape(meta["title"], quote=False)}</a></h3>\n'
+            f'            <a class="note-cover" href="/notes/{meta["slug"]}/" tabindex="-1" aria-hidden="true"><img src="{html.escape(meta.get("cover", "/assets/og.png"), quote=True)}" alt="" width="1200" height="760" loading="lazy"></a>\n'
+            f'            <div class="note-copy"><h3><a href="/notes/{meta["slug"]}/">{html.escape(meta["title"], quote=False)}</a></h3>\n'
             f'            <p>{blurb}</p>\n'
-            f'            <span class="meta">{meta_line}</span>\n'
+            f'            <span class="meta">{meta_line}</span></div>\n'
             f'          </li>'
         )
     return (

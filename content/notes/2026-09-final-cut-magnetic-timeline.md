@@ -5,6 +5,8 @@ date: 2026-11-29
 display_date: November 2026
 read: 4 min
 status: published
+cover: /assets/editorial/final-cut.svg
+cover_alt: Final Cut Pro timeline with connected video and audio clips rippling beyond the visible edit
 description: Final Cut Pro's magnetic timeline removes a whole class of editing mistakes. It also moves the consequences of an edit somewhere the editor may not be looking. A small proposal for making them visible.
 standfirst: The magnetic timeline protects editors from a whole class of mistakes. The cost is that the consequences of an edit can land somewhere you aren't looking.
 index_blurb: Final Cut Pro's magnetic timeline removes a whole class of editing mistakes, and moves the consequences of an edit out of sight. A small proposal for bringing them back into view.
@@ -26,7 +28,7 @@ The relationships are real, but they're hard to see. In a track-based timeline, 
 
 On a short project, that's easy to hold in your head. On a dense timeline, like an interview documentary with b-roll, titles, music, and sound effects all connected at different points, a single edit can shift clips that are far outside what's on your screen. The editor hasn't made a mistake. The tool did exactly what it was built to do. But the consequence of one action is now spread across a space the editor isn't looking at, and the only way to find out is to scrub through and check.
 
-{{figure: fcp-one-trim | A trim near the start of the timeline moves every clip to its right, and everything connected to them. Only part of that is on screen.}}
+
 
 That is a different kind of risk from the one it replaced. A track-based timeline fails by letting you break something. A magnetic timeline fails by doing something you didn't expect. The second is easier to live with, and harder to notice.
 

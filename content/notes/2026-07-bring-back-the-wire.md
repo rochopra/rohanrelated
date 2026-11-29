@@ -5,6 +5,8 @@ date: 2026-07-27
 display_date: July 2026
 read: 5 min
 status: published
+cover: /assets/editorial/wire.svg
+cover_alt: White wired earphones draped against a warm-toned landscape
 description: Wired earphones outlived their obsolescence and came back as a statement. The case for reissuing them as a deliberate premium accessory.
 standfirst: Wired earphones were declared obsolete, then quietly refused to die. That refusal is worth taking seriously as a design brief.
 index_blurb: Wired earphones outlived their obsolescence and came back as a statement. The case for reissuing them as a deliberate premium accessory, with a specific proposal.
@@ -12,7 +14,7 @@ index_blurb: Wired earphones outlived their obsolescence and came back as a stat
 
 Walk around any city, any campus, any backstage area, and you will see them: white cables draped over jackets, tucked under collars, worn by people who could easily afford wireless earbuds and often own a pair. The wire didn't survive as a compromise. It came back as a statement. And I think the companies that shipped wired earphones by the hundreds of millions should notice what the culture is telling them and reissue the category — not as nostalgia, but as a deliberate premium accessory.
 
-{{figure: wire-drawn | The whole product, drawn: a plug, one cable, two buds. Nothing to charge, nothing to pair.}}
+
 
 Start with the functional case, because it's stronger than people remember. A wire has no latency worth measuring, which is why anyone recording vocals or editing to picture still reaches for one; you cannot honestly monitor a take over Bluetooth. A wire has no battery, which means no charging case, no anxiety at 8 percent, and no built-in expiration date — a wired earphone from a decade ago still works today, which is more than most electronics from a decade ago can say. No pairing, no codec negotiation, no dropout in a crowded room. Plug in, sound comes out. There is a kind of product honesty in that which we've traded away without quite admitting it.
 

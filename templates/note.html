@@ -12,9 +12,9 @@
   <meta property="og:title" content="{{TITLE}}">
   <meta property="og:description" content="{{DESCRIPTION}}">
   <meta property="og:url" content="https://rohanrelated.com/notes/{{SLUG}}/">
-  <meta property="og:image" content="https://rohanrelated.com/assets/og.png">
+  <meta property="og:image" content="https://rohanrelated.com{{COVER}}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://rohanrelated.com/assets/og.png">
+  <meta name="twitter:image" content="https://rohanrelated.com{{COVER}}">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/main.css">
   <script src="/js/main.js" defer></script>
@@ -32,6 +32,9 @@
       </div>
     </header>
     <article class="band">
+      <div class="wrap">
+        <img class="note-hero" src="{{COVER}}" alt="{{COVER_ALT}}" width="1200" height="760">
+      </div>
       <div class="wrap essay">
 {{BODY}}
       </div>
